@@ -1,0 +1,907 @@
+{
+  "bundle": {
+    "id": "home-security-bundle",
+    "title": "Let's get started!",
+    "currency": "USD",
+    "locale": "en-US",
+    "storageKey": "bundle-builder:saved-system"
+  },
+  "steps": [
+    {
+      "id": "cameras",
+      "order": 1,
+      "title": "Choose your cameras",
+      "icon": "camera",
+      "selectionMode": "multiple",
+      "minSelected": 1,
+      "nextLabel": "Next: Choose your plan",
+      "productIds": ["prod-001", "prod-002", "prod-003", "prod-004", "prod-005"]
+    },
+    {
+      "id": "plans",
+      "order": 2,
+      "title": "Choose your plan",
+      "icon": "plan",
+      "selectionMode": "single",
+      "minSelected": 1,
+      "nextLabel": "Next: Choose your sensors",
+      "productIds": ["prod-006", "prod-007", "prod-008", "prod-009", "prod-010"]
+    },
+    {
+      "id": "sensors",
+      "order": 3,
+      "title": "Choose your sensors",
+      "icon": "sensor",
+      "selectionMode": "multiple",
+      "minSelected": 0,
+      "nextLabel": "Next: Add extra protection",
+      "productIds": ["prod-011", "prod-012", "prod-013", "prod-014", "prod-015"]
+    },
+    {
+      "id": "protection",
+      "order": 4,
+      "title": "Add extra protection",
+      "icon": "shield",
+      "selectionMode": "multiple",
+      "minSelected": 0,
+      "nextLabel": "Review your system",
+      "productIds": ["prod-016", "prod-017", "prod-018", "prod-019", "prod-020"]
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-001",
+      "stepId": "cameras",
+      "reviewGroupId": "cameras",
+      "type": "physical",
+      "title": "Wyze Cam v4",
+      "description": "The clearest Wyze Cam ever made.",
+      "image": "/products/prod-001.png",
+      "badge": null,
+      "learnMoreUrl": "#",
+      "optionName": "Color",
+      "defaultVariantId": "white",
+      "showVariantSelector": true,
+      "variants": [
+        {
+          "id": "white",
+          "sku": "PROD-001-WHITE",
+          "label": "White",
+          "image": "/products/prod-001-white.png",
+          "swatch": "#ffffff",
+          "price": 27.98,
+          "compareAtPrice": 35.98
+        },
+        {
+          "id": "grey",
+          "sku": "PROD-001-GREY",
+          "label": "Grey",
+          "image": "/products/prod-001-grey.png",
+          "swatch": "#c9c9c9",
+          "price": 29.98,
+          "compareAtPrice": 37.98
+        },
+        {
+          "id": "black",
+          "sku": "PROD-001-BLACK",
+          "label": "Black",
+          "image": "/products/prod-001-black.png",
+          "swatch": "#111111",
+          "price": 31.98,
+          "compareAtPrice": 39.98
+        }
+      ],
+      "rules": {
+        "quantityEnabled": true,
+        "minQuantity": 0,
+        "maxQuantity": 10,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-002",
+      "stepId": "cameras",
+      "reviewGroupId": "cameras",
+      "type": "physical",
+      "title": "Wyze Cam Pan v3",
+      "description": "360° pan and 180° tilt security camera.",
+      "image": "/products/prod-002.png",
+      "badge": "Save 12%",
+      "learnMoreUrl": "#",
+      "optionName": "Color",
+      "defaultVariantId": "white",
+      "showVariantSelector": true,
+      "variants": [
+        {
+          "id": "white",
+          "sku": "PROD-002-WHITE",
+          "label": "White",
+          "image": "/products/prod-002-white.png",
+          "swatch": "#ffffff",
+          "price": 34.98,
+          "compareAtPrice": 39.98
+        },
+        {
+          "id": "black",
+          "sku": "PROD-002-BLACK",
+          "label": "Black",
+          "image": "/products/prod-002-black.png",
+          "swatch": "#111111",
+          "price": 37.98,
+          "compareAtPrice": 42.98
+        }
+      ],
+      "rules": {
+        "quantityEnabled": true,
+        "minQuantity": 0,
+        "maxQuantity": 10,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-003",
+      "stepId": "cameras",
+      "reviewGroupId": "cameras",
+      "type": "physical",
+      "title": "Wyze Cam Floodlight v2",
+      "description": "2K floodlight camera with a 160° wide-angle view for your garage.",
+      "image": "/products/prod-003.png",
+      "badge": "Save 22%",
+      "learnMoreUrl": "#",
+      "optionName": "Color",
+      "defaultVariantId": "white",
+      "showVariantSelector": true,
+      "variants": [
+        {
+          "id": "white",
+          "sku": "PROD-003-WHITE",
+          "label": "White",
+          "image": "/products/prod-003-white.png",
+          "swatch": "#ffffff",
+          "price": 69.98,
+          "compareAtPrice": 89.98
+        },
+        {
+          "id": "black",
+          "sku": "PROD-003-BLACK",
+          "label": "Black",
+          "image": "/products/prod-003-black.png",
+          "swatch": "#111111",
+          "price": 74.98,
+          "compareAtPrice": 94.98
+        }
+      ],
+      "rules": {
+        "quantityEnabled": true,
+        "minQuantity": 0,
+        "maxQuantity": 10,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-004",
+      "stepId": "cameras",
+      "reviewGroupId": "cameras",
+      "type": "physical",
+      "title": "Wyze Duo Cam Doorbell",
+      "description": "Two cameras. Two views. Double the porch protection.",
+      "image": "/products/prod-004.png",
+      "badge": null,
+      "learnMoreUrl": "#",
+      "optionName": "Kit",
+      "defaultVariantId": "standard",
+      "showVariantSelector": true,
+      "variants": [
+        {
+          "id": "standard",
+          "sku": "PROD-004-STANDARD",
+          "label": "Standard",
+          "image": "/products/prod-004-standard.png",
+          "swatch": null,
+          "price": 69.98,
+          "compareAtPrice": null
+        },
+        {
+          "id": "pro-kit",
+          "sku": "PROD-004-PRO-KIT",
+          "label": "Pro Kit",
+          "image": "/products/prod-004-pro-kit.png",
+          "swatch": null,
+          "price": 84.98,
+          "compareAtPrice": 99.98
+        }
+      ],
+      "rules": {
+        "quantityEnabled": true,
+        "minQuantity": 0,
+        "maxQuantity": 10,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-005",
+      "stepId": "cameras",
+      "reviewGroupId": "cameras",
+      "type": "physical",
+      "title": "Wyze Battery Cam Pro",
+      "description": "Protect anywhere. See everything in 2.5K HDR.",
+      "image": "/products/prod-005.png",
+      "badge": null,
+      "learnMoreUrl": "#",
+      "optionName": "Color",
+      "defaultVariantId": "white",
+      "showVariantSelector": true,
+      "variants": [
+        {
+          "id": "white",
+          "sku": "PROD-005-WHITE",
+          "label": "White",
+          "image": "/products/prod-005-white.png",
+          "swatch": "#ffffff",
+          "price": 89.98,
+          "compareAtPrice": null
+        },
+        {
+          "id": "black",
+          "sku": "PROD-005-BLACK",
+          "label": "Black",
+          "image": "/products/prod-005-black.png",
+          "swatch": "#111111",
+          "price": 94.98,
+          "compareAtPrice": null
+        }
+      ],
+      "rules": {
+        "quantityEnabled": true,
+        "minQuantity": 0,
+        "maxQuantity": 10,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-006",
+      "stepId": "plans",
+      "reviewGroupId": "plans",
+      "type": "subscription",
+      "title": "Cam Plus",
+      "description": "Smart alerts and cloud video events for one camera.",
+      "image": "/products/prod-006.png",
+      "badge": null,
+      "learnMoreUrl": "#",
+      "billingCycle": "mo",
+      "optionName": null,
+      "defaultVariantId": "monthly",
+      "showVariantSelector": false,
+      "variants": [
+        {
+          "id": "monthly",
+          "sku": "PROD-006-MONTHLY",
+          "label": "Monthly",
+          "image": "/products/prod-006.png",
+          "swatch": null,
+          "price": 2.99,
+          "compareAtPrice": 3.99
+        }
+      ],
+      "rules": {
+        "quantityEnabled": false,
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-007",
+      "stepId": "plans",
+      "reviewGroupId": "plans",
+      "type": "subscription",
+      "title": "Cam Unlimited",
+      "description": "Unlimited cameras with smart alerts and cloud video events.",
+      "image": "/products/prod-007.png",
+      "badge": "Best Value",
+      "learnMoreUrl": "#",
+      "billingCycle": "mo",
+      "optionName": null,
+      "defaultVariantId": "monthly",
+      "showVariantSelector": false,
+      "variants": [
+        {
+          "id": "monthly",
+          "sku": "PROD-007-MONTHLY",
+          "label": "Monthly",
+          "image": "/products/prod-007.png",
+          "swatch": null,
+          "price": 9.99,
+          "compareAtPrice": 12.99
+        }
+      ],
+      "rules": {
+        "quantityEnabled": false,
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-008",
+      "stepId": "plans",
+      "reviewGroupId": "plans",
+      "type": "subscription",
+      "title": "Cam Unlimited Pro",
+      "description": "Unlimited cameras with advanced AI alerts and extended event history.",
+      "image": "/products/prod-008.png",
+      "badge": "Pro",
+      "learnMoreUrl": "#",
+      "billingCycle": "mo",
+      "optionName": null,
+      "defaultVariantId": "monthly",
+      "showVariantSelector": false,
+      "variants": [
+        {
+          "id": "monthly",
+          "sku": "PROD-008-MONTHLY",
+          "label": "Monthly",
+          "image": "/products/prod-008.png",
+          "swatch": null,
+          "price": 19.99,
+          "compareAtPrice": 24.99
+        }
+      ],
+      "rules": {
+        "quantityEnabled": false,
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-009",
+      "stepId": "plans",
+      "reviewGroupId": "plans",
+      "type": "subscription",
+      "title": "Home Monitoring",
+      "description": "Professional home monitoring for connected security devices.",
+      "image": "/products/prod-009.png",
+      "badge": null,
+      "learnMoreUrl": "#",
+      "billingCycle": "mo",
+      "optionName": null,
+      "defaultVariantId": "monthly",
+      "showVariantSelector": false,
+      "variants": [
+        {
+          "id": "monthly",
+          "sku": "PROD-009-MONTHLY",
+          "label": "Monthly",
+          "image": "/products/prod-009.png",
+          "swatch": null,
+          "price": 9.99,
+          "compareAtPrice": 14.99
+        }
+      ],
+      "rules": {
+        "quantityEnabled": false,
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-010",
+      "stepId": "plans",
+      "reviewGroupId": "plans",
+      "type": "subscription",
+      "title": "Professional Monitoring Plus",
+      "description": "Full-service professional monitoring with priority support.",
+      "image": "/products/prod-010.png",
+      "badge": "Premium",
+      "learnMoreUrl": "#",
+      "billingCycle": "mo",
+      "optionName": null,
+      "defaultVariantId": "monthly",
+      "showVariantSelector": false,
+      "variants": [
+        {
+          "id": "monthly",
+          "sku": "PROD-010-MONTHLY",
+          "label": "Monthly",
+          "image": "/products/prod-010.png",
+          "swatch": null,
+          "price": 29.99,
+          "compareAtPrice": 39.99
+        }
+      ],
+      "rules": {
+        "quantityEnabled": false,
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-011",
+      "stepId": "sensors",
+      "reviewGroupId": "sensors",
+      "type": "physical",
+      "title": "Wyze Sense Motion Sensor",
+      "description": "Detects motion around your home.",
+      "image": "/products/prod-011.png",
+      "badge": null,
+      "learnMoreUrl": "#",
+      "optionName": "Pack",
+      "defaultVariantId": "single",
+      "showVariantSelector": true,
+      "variants": [
+        {
+          "id": "single",
+          "sku": "PROD-011-SINGLE",
+          "label": "1 Pack",
+          "image": "/products/prod-011-single.png",
+          "swatch": null,
+          "price": 29.99,
+          "compareAtPrice": null
+        },
+        {
+          "id": "three-pack",
+          "sku": "PROD-011-THREE-PACK",
+          "label": "3 Pack",
+          "image": "/products/prod-011-three-pack.png",
+          "swatch": null,
+          "price": 79.99,
+          "compareAtPrice": 89.97
+        }
+      ],
+      "rules": {
+        "quantityEnabled": true,
+        "minQuantity": 0,
+        "maxQuantity": 20,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-012",
+      "stepId": "sensors",
+      "reviewGroupId": "sensors",
+      "type": "physical",
+      "title": "Wyze Entry Sensor",
+      "description": "Know when doors and windows open or close.",
+      "image": "/products/prod-012.png",
+      "badge": null,
+      "learnMoreUrl": "#",
+      "optionName": "Pack",
+      "defaultVariantId": "single",
+      "showVariantSelector": true,
+      "variants": [
+        {
+          "id": "single",
+          "sku": "PROD-012-SINGLE",
+          "label": "1 Pack",
+          "image": "/products/prod-012-single.png",
+          "swatch": null,
+          "price": 24.99,
+          "compareAtPrice": null
+        },
+        {
+          "id": "four-pack",
+          "sku": "PROD-012-FOUR-PACK",
+          "label": "4 Pack",
+          "image": "/products/prod-012-four-pack.png",
+          "swatch": null,
+          "price": 79.99,
+          "compareAtPrice": 99.96
+        }
+      ],
+      "rules": {
+        "quantityEnabled": true,
+        "minQuantity": 0,
+        "maxQuantity": 20,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-013",
+      "stepId": "sensors",
+      "reviewGroupId": "sensors",
+      "type": "physical",
+      "title": "Wyze Leak Sensor",
+      "description": "Detects water leaks before they become expensive problems.",
+      "image": "/products/prod-013.png",
+      "badge": null,
+      "learnMoreUrl": "#",
+      "optionName": "Pack",
+      "defaultVariantId": "single",
+      "showVariantSelector": true,
+      "variants": [
+        {
+          "id": "single",
+          "sku": "PROD-013-SINGLE",
+          "label": "1 Pack",
+          "image": "/products/prod-013-single.png",
+          "swatch": null,
+          "price": 19.99,
+          "compareAtPrice": null
+        },
+        {
+          "id": "three-pack",
+          "sku": "PROD-013-THREE-PACK",
+          "label": "3 Pack",
+          "image": "/products/prod-013-three-pack.png",
+          "swatch": null,
+          "price": 49.99,
+          "compareAtPrice": 59.97
+        }
+      ],
+      "rules": {
+        "quantityEnabled": true,
+        "minQuantity": 0,
+        "maxQuantity": 20,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-014",
+      "stepId": "sensors",
+      "reviewGroupId": "sensors",
+      "type": "physical",
+      "title": "Wyze Climate Sensor",
+      "description": "Tracks temperature and humidity in important rooms.",
+      "image": "/products/prod-014.png",
+      "badge": null,
+      "learnMoreUrl": "#",
+      "optionName": "Pack",
+      "defaultVariantId": "single",
+      "showVariantSelector": true,
+      "variants": [
+        {
+          "id": "single",
+          "sku": "PROD-014-SINGLE",
+          "label": "1 Pack",
+          "image": "/products/prod-014-single.png",
+          "swatch": null,
+          "price": 24.99,
+          "compareAtPrice": null
+        },
+        {
+          "id": "three-pack",
+          "sku": "PROD-014-THREE-PACK",
+          "label": "3 Pack",
+          "image": "/products/prod-014-three-pack.png",
+          "swatch": null,
+          "price": 64.99,
+          "compareAtPrice": 74.97
+        }
+      ],
+      "rules": {
+        "quantityEnabled": true,
+        "minQuantity": 0,
+        "maxQuantity": 20,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-015",
+      "stepId": "sensors",
+      "reviewGroupId": "sensors",
+      "type": "physical",
+      "title": "Wyze Sense Hub",
+      "description": "Required hub for connecting Wyze sensors.",
+      "image": "/products/prod-015.png",
+      "badge": "Required",
+      "learnMoreUrl": "#",
+      "optionName": null,
+      "defaultVariantId": "standard",
+      "showVariantSelector": false,
+      "variants": [
+        {
+          "id": "standard",
+          "sku": "PROD-015-STANDARD",
+          "label": "Standard",
+          "image": "/products/prod-015.png",
+          "swatch": null,
+          "price": 0,
+          "compareAtPrice": 29.92
+        }
+      ],
+      "rules": {
+        "quantityEnabled": true,
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-016",
+      "stepId": "protection",
+      "reviewGroupId": "protection",
+      "type": "physical",
+      "title": "Wyze MicroSD Card",
+      "description": "Local storage for continuous recording.",
+      "image": "/products/prod-016.png",
+      "badge": null,
+      "learnMoreUrl": "#",
+      "optionName": "Storage",
+      "defaultVariantId": "128gb",
+      "showVariantSelector": true,
+      "variants": [
+        {
+          "id": "128gb",
+          "sku": "PROD-016-128GB",
+          "label": "128GB",
+          "image": "/products/prod-016-128gb.png",
+          "swatch": null,
+          "price": 14.98,
+          "compareAtPrice": null
+        },
+        {
+          "id": "256gb",
+          "sku": "PROD-016-256GB",
+          "label": "256GB",
+          "image": "/products/prod-016-256gb.png",
+          "swatch": null,
+          "price": 20.98,
+          "compareAtPrice": null
+        },
+        {
+          "id": "512gb",
+          "sku": "PROD-016-512GB",
+          "label": "512GB",
+          "image": "/products/prod-016-512gb.png",
+          "swatch": null,
+          "price": 39.98,
+          "compareAtPrice": 49.98
+        }
+      ],
+      "rules": {
+        "quantityEnabled": true,
+        "minQuantity": 0,
+        "maxQuantity": 20,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-017",
+      "stepId": "protection",
+      "reviewGroupId": "protection",
+      "type": "physical",
+      "title": "Wyze Solar Panel",
+      "description": "Keep outdoor battery cameras charged longer.",
+      "image": "/products/prod-017.png",
+      "badge": null,
+      "learnMoreUrl": "#",
+      "optionName": "Color",
+      "defaultVariantId": "white",
+      "showVariantSelector": true,
+      "variants": [
+        {
+          "id": "white",
+          "sku": "PROD-017-WHITE",
+          "label": "White",
+          "image": "/products/prod-017-white.png",
+          "swatch": "#ffffff",
+          "price": 24.98,
+          "compareAtPrice": null
+        },
+        {
+          "id": "black",
+          "sku": "PROD-017-BLACK",
+          "label": "Black",
+          "image": "/products/prod-017-black.png",
+          "swatch": "#111111",
+          "price": 27.98,
+          "compareAtPrice": null
+        }
+      ],
+      "rules": {
+        "quantityEnabled": true,
+        "minQuantity": 0,
+        "maxQuantity": 10,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-018",
+      "stepId": "protection",
+      "reviewGroupId": "protection",
+      "type": "physical",
+      "title": "Wyze Outdoor Power Adapter",
+      "description": "Weather-resistant power for outdoor cameras.",
+      "image": "/products/prod-018.png",
+      "badge": null,
+      "learnMoreUrl": "#",
+      "optionName": "Cable Length",
+      "defaultVariantId": "6ft",
+      "showVariantSelector": true,
+      "variants": [
+        {
+          "id": "6ft",
+          "sku": "PROD-018-6FT",
+          "label": "6 ft",
+          "image": "/products/prod-018-6ft.png",
+          "swatch": null,
+          "price": 15.98,
+          "compareAtPrice": null
+        },
+        {
+          "id": "12ft",
+          "sku": "PROD-018-12FT",
+          "label": "12 ft",
+          "image": "/products/prod-018-12ft.png",
+          "swatch": null,
+          "price": 21.98,
+          "compareAtPrice": null
+        }
+      ],
+      "rules": {
+        "quantityEnabled": true,
+        "minQuantity": 0,
+        "maxQuantity": 10,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-019",
+      "stepId": "protection",
+      "reviewGroupId": "protection",
+      "type": "service",
+      "title": "Device Protection Plan",
+      "description": "Extra coverage for accidental damage and extended support.",
+      "image": "/products/prod-019.png",
+      "badge": null,
+      "learnMoreUrl": "#",
+      "optionName": "Coverage",
+      "defaultVariantId": "one-year",
+      "showVariantSelector": true,
+      "variants": [
+        {
+          "id": "one-year",
+          "sku": "PROD-019-ONE-YEAR",
+          "label": "1 Year",
+          "image": "/products/prod-019-one-year.png",
+          "swatch": null,
+          "price": 9.99,
+          "compareAtPrice": null
+        },
+        {
+          "id": "two-year",
+          "sku": "PROD-019-TWO-YEAR",
+          "label": "2 Years",
+          "image": "/products/prod-019-two-year.png",
+          "swatch": null,
+          "price": 16.99,
+          "compareAtPrice": 19.99
+        }
+      ],
+      "rules": {
+        "quantityEnabled": true,
+        "minQuantity": 0,
+        "maxQuantity": 20,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": true
+      }
+    },
+    {
+      "id": "prod-020",
+      "stepId": "protection",
+      "reviewGroupId": "shipping",
+      "type": "service",
+      "title": "Fast Shipping",
+      "description": "Get your bundle delivered faster.",
+      "image": "/products/prod-020.png",
+      "badge": "FREE",
+      "learnMoreUrl": "#",
+      "optionName": null,
+      "defaultVariantId": "standard",
+      "showVariantSelector": false,
+      "variants": [
+        {
+          "id": "standard",
+          "sku": "PROD-020-STANDARD",
+          "label": "Standard",
+          "image": "/products/prod-020.png",
+          "swatch": null,
+          "price": 0,
+          "compareAtPrice": 5.99
+        }
+      ],
+      "rules": {
+        "quantityEnabled": false,
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "required": false,
+        "includeInTotal": true,
+        "includeInSavings": false
+      }
+    }
+  ],
+  "reviewPanel": {
+    "title": "Your security system",
+    "subtitle": "Review your personalized protection system designed to keep what matters most safe.",
+    "emptyState": {
+      "title": "Your system is empty",
+      "description": "Choose products from the bundle builder to see your selected system here."
+    },
+    "groups": [
+      {
+        "id": "cameras",
+        "label": "Cameras"
+      },
+      {
+        "id": "sensors",
+        "label": "Sensors"
+      },
+      {
+        "id": "protection",
+        "label": "Accessories"
+      },
+      {
+        "id": "plans",
+        "label": "Plan"
+      }
+    ],
+    "shipping": {
+      "productId": "prod-020",
+      "label": "Shipping",
+      "freeLabel": "FREE"
+    },
+    "guarantee": {
+      "title": "30-day hassle-free returns",
+      "description": "If you're not totally in love with the product, we will refund you 100%.",
+      "image": "/products/satisfaction-badge.png"
+    },
+    "pricing": {
+      "compareTotalLabel": "Before bundle",
+      "totalLabel": "Total",
+      "savingsTemplate": "Congrats! You’re saving {amount} on your security bundle!",
+      "subscriptionSuffix": "/mo"
+    },
+    "financing": {
+      "labelTemplate": "as low as {amount}/mo"
+    },
+    "actions": {
+      "checkoutLabel": "Checkout",
+      "saveLabel": "Save my system for later"
+    }
+  },
+  "initialState": {
+    "activeStepId": "cameras",
+    "activeVariants": {},
+    "lines": []
+  }
+}

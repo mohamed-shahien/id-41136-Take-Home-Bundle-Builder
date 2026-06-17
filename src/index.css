@@ -1,0 +1,62 @@
+@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Pliant:ital,wght@0,100..900;1,100..900&display=swap");
+
+@import "tailwindcss";
+
+:root {
+  --color-white: #ffffff;
+  --color-panel: #edf4ff;
+  --color-purple: #4e2fd2;
+  --color-purple-border: #8b73f6;
+  --color-text: #111217;
+  --color-heading: #1f1f1f;
+  --color-muted: #55565f;
+  --color-muted-light: #a8b2bf;
+  --color-line: #9a9a9a;
+  --color-line-soft: #d2dbe7;
+  --color-danger: #ef3b2d;
+  --color-success: #00a98f;
+  --font-primary: "Josefin Sans", system-ui, sans-serif;
+  --font-secondary: "Pliant", system-ui, sans-serif;
+  --desktop-page-width: 1197px;
+  --desktop-main-width: 768px;
+  --desktop-review-width: 399px;
+  --desktop-gap: 15px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-white);
+  color: var(--color-text);
+  font-family: var(--font-primary);
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
