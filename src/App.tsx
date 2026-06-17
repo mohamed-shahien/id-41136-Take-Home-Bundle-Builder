@@ -1,9 +1,11 @@
-function App() {
-  return (
-    <div className="text-red-200">
-      hello home
-    </div>
-  )
-}
+import { BundleExperience } from "./components/BundleExperience";
 
-export default App
+export default function App() {
+  return (
+    <main className="min-h-screen bg-white px-4 py-10 text-slate-950">
+      <div className="mx-auto max-w-[var(--desktop-page-width)]">
+        <BundleExperience />
+      </div>
+    </main>
+  );
+}

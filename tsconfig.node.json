@@ -10,10 +10,11 @@
       "node"
     ],
     "skipLibCheck": true,
-    "baseUrl": ".",
+        "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
     "paths": {
       "@/*": [
-        "src/*"
+        "./src/*"
       ]
     },
     /* Bundler mode */
