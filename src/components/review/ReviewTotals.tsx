@@ -90,7 +90,7 @@ export function ReviewTotals({
               amount={totals.subtotal}
               currency={currency}
               locale={locale}
-              className="text-3xl font-extrabold text-primary leading-none whitespace-nowrap tabular-nums"
+              className="text-2xl font-extrabold text-primary leading-none whitespace-nowrap tabular-nums"
             />
           </div>
         </div>

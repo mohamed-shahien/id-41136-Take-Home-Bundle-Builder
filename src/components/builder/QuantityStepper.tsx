@@ -54,8 +54,12 @@ export function QuantityStepper({
         className={cn(
           "flex size-[20px] shrink-0 items-center justify-center rounded-xs transition-colors",
           canIncrease
-            ? inReview ? "border-2 border-white bg-white text-muted  hover:text-muted" : "bg-slate-100 text-heading hover:bg-slate-200"
-            : inReview ? "border-2 border-line-soft bg-white text-line-soft opacity-60 cursor-not-allowed" : "border-2 border-line-soft bg-white text-line-soft opacity-60 cursor-not-allowed"
+            ? inReview
+              ? "text-muted hover:text-heading bg-transparent"
+              : "bg-slate-100 text-heading hover:bg-slate-200"
+            : inReview
+              ? "text-line-soft opacity-50 cursor-not-allowed bg-transparent"
+              : "bg-slate-50 text-line-soft opacity-50 cursor-not-allowed"
         )}
       >
         <Plus className="size-3" strokeWidth={3} />

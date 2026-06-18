@@ -36,7 +36,7 @@ export function BundleBuilder({
   }
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 ">
       <div className="text-center lg:hidden pb-2">
         <h1 className="text-3xl font-bold text-heading">
           {data.bundle.title}

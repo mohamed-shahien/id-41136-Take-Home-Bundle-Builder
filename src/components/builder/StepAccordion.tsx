@@ -35,13 +35,13 @@ export function StepAccordion({ step, products, state, isOpen, currency, locale,
       <div
         ref={contentRef}
         style={{ maxHeight: isOpen ? `${h}px` : "0px", opacity: isOpen ? 1 : 0 }}
-        className="overflow-hidden transition-all duration-[400ms] ease-in-out"
+        className="overflow-hidden transition-all duration-300 ease-in-out"
       >
-        <div className="rounded-md bg-[var(--color-panel)] p-4 mt-4">
+        <div className="rounded-b-md bg-panel p-4">
           <ProductGrid products={products} state={state} currency={currency} locale={locale} onVariantChange={onVariantChange} onQuantityChange={onQuantityChange} />
           {onNext && (
-            <div className="mt-6 flex justify-center">
-              <Button type="button" className="rounded-full bg-primary text-white hover:bg-primary/90 font-bold px-10 py-5" onClick={onNext}>
+            <div className="mt-4 flex justify-center">
+              <Button type="button" variant="outline" className="rounded-md border-primary text-primary font-normal px-10 py-5 relative overflow-hidden bg-transparent hover:bg-transparent hover:text-white z-10 before:absolute before:-z-10 before:bg-primary before:w-full before:aspect-square before:rounded-full before:transition-all before:duration-700 before:-right-full hover:before:right-0 hover:before:scale-150" onClick={onNext}>
                 {step.nextLabel}
               </Button>
             </div>

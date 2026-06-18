@@ -30,7 +30,7 @@ export function ReviewGroup({
 
 
   return (
-    <section className="mt-4 first:mt-0">
+    <section>
       <h3 className="mb-0 text-xs font-normal uppercase text-muted-light">
         {group.label}
       </h3>

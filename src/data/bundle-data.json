@@ -309,7 +309,7 @@
       "type": "subscription",
       "title": "Cam Unlimited",
       "description": "Unlimited cameras with smart alerts and cloud video events.",
-      "image": "/products/prod-007.png",
+      "image": "/images/Layer_1.png",
       "badge": "Best Value",
       "learnMoreUrl": "#",
       "billingCycle": "mo",
@@ -321,7 +321,7 @@
           "id": "monthly",
           "sku": "PROD-007-MONTHLY",
           "label": "Monthly",
-          "image": "/products/prod-007.png",
+          "image": "/images/Layer_1.png",
           "swatch": null,
           "price": 9.99,
           "compareAtPrice": 12.99
@@ -445,30 +445,21 @@
       "type": "physical",
       "title": "Wyze Sense Motion Sensor",
       "description": "Detects motion around your home.",
-      "image": "/products/prod-011.png",
+      "image": "/images/Wyze Sense Motion Sensor (1).png",
       "badge": null,
       "learnMoreUrl": "#",
-      "optionName": "Pack",
-      "defaultVariantId": "single",
-      "showVariantSelector": true,
+      "optionName": null,
+      "defaultVariantId": "standard",
+      "showVariantSelector": false,
       "variants": [
         {
-          "id": "single",
-          "sku": "PROD-011-SINGLE",
-          "label": "1 Pack",
-          "image": "/products/prod-011-single.png",
+          "id": "standard",
+          "sku": "PROD-011-STANDARD",
+          "label": "Standard",
+          "image": "/images/Wyze Sense Motion Sensor (1).png",
           "swatch": null,
           "price": 29.99,
           "compareAtPrice": null
-        },
-        {
-          "id": "three-pack",
-          "sku": "PROD-011-THREE-PACK",
-          "label": "3 Pack",
-          "image": "/products/prod-011-three-pack.png",
-          "swatch": null,
-          "price": 79.99,
-          "compareAtPrice": 89.97
         }
       ],
       "rules": {
@@ -490,27 +481,18 @@
       "image": "/products/prod-012.png",
       "badge": null,
       "learnMoreUrl": "#",
-      "optionName": "Pack",
-      "defaultVariantId": "single",
-      "showVariantSelector": true,
+      "optionName": null,
+      "defaultVariantId": "standard",
+      "showVariantSelector": false,
       "variants": [
         {
-          "id": "single",
-          "sku": "PROD-012-SINGLE",
-          "label": "1 Pack",
-          "image": "/products/prod-012-single.png",
+          "id": "standard",
+          "sku": "PROD-012-STANDARD",
+          "label": "Standard",
+          "image": "/products/prod-012.png",
           "swatch": null,
           "price": 24.99,
           "compareAtPrice": null
-        },
-        {
-          "id": "four-pack",
-          "sku": "PROD-012-FOUR-PACK",
-          "label": "4 Pack",
-          "image": "/products/prod-012-four-pack.png",
-          "swatch": null,
-          "price": 79.99,
-          "compareAtPrice": 99.96
         }
       ],
       "rules": {
@@ -532,27 +514,18 @@
       "image": "/products/prod-013.png",
       "badge": null,
       "learnMoreUrl": "#",
-      "optionName": "Pack",
-      "defaultVariantId": "single",
-      "showVariantSelector": true,
+      "optionName": null,
+      "defaultVariantId": "standard",
+      "showVariantSelector": false,
       "variants": [
         {
-          "id": "single",
-          "sku": "PROD-013-SINGLE",
-          "label": "1 Pack",
-          "image": "/products/prod-013-single.png",
+          "id": "standard",
+          "sku": "PROD-013-STANDARD",
+          "label": "Standard",
+          "image": "/products/prod-013.png",
           "swatch": null,
           "price": 19.99,
           "compareAtPrice": null
-        },
-        {
-          "id": "three-pack",
-          "sku": "PROD-013-THREE-PACK",
-          "label": "3 Pack",
-          "image": "/products/prod-013-three-pack.png",
-          "swatch": null,
-          "price": 49.99,
-          "compareAtPrice": 59.97
         }
       ],
       "rules": {
@@ -574,27 +547,18 @@
       "image": "/products/prod-014.png",
       "badge": null,
       "learnMoreUrl": "#",
-      "optionName": "Pack",
-      "defaultVariantId": "single",
-      "showVariantSelector": true,
+      "optionName": null,
+      "defaultVariantId": "standard",
+      "showVariantSelector": false,
       "variants": [
         {
-          "id": "single",
-          "sku": "PROD-014-SINGLE",
-          "label": "1 Pack",
-          "image": "/products/prod-014-single.png",
+          "id": "standard",
+          "sku": "PROD-014-STANDARD",
+          "label": "Standard",
+          "image": "/products/prod-014.png",
           "swatch": null,
           "price": 24.99,
           "compareAtPrice": null
-        },
-        {
-          "id": "three-pack",
-          "sku": "PROD-014-THREE-PACK",
-          "label": "3 Pack",
-          "image": "/products/prod-014-three-pack.png",
-          "swatch": null,
-          "price": 64.99,
-          "compareAtPrice": 74.97
         }
       ],
       "rules": {
@@ -613,7 +577,7 @@
       "type": "physical",
       "title": "Wyze Sense Hub",
       "description": "Required hub for connecting Wyze sensors.",
-      "image": "/products/prod-015.png",
+      "image": "/images/Wyze Sense Hub.png",
       "badge": "Required Hub",
       "learnMoreUrl": "#",
       "optionName": null,
@@ -624,7 +588,7 @@
           "id": "standard",
           "sku": "PROD-015-STANDARD",
           "label": "Standard",
-          "image": "/products/prod-015.png",
+          "image": "/images/Wyze Sense Hub.png",
           "swatch": null,
           "price": 0,
           "compareAtPrice": 29.92
@@ -646,39 +610,21 @@
       "type": "physical",
       "title": "Wyze MicroSD Card",
       "description": "Local storage for continuous recording.",
-      "image": "/products/prod-016.png",
+      "image": "/images/Wyze_MicroSD.png",
       "badge": null,
       "learnMoreUrl": "#",
-      "optionName": "Storage",
-      "defaultVariantId": "128gb",
-      "showVariantSelector": true,
+      "optionName": null,
+      "defaultVariantId": "standard",
+      "showVariantSelector": false,
       "variants": [
         {
-          "id": "128gb",
-          "sku": "PROD-016-128GB",
-          "label": "128GB",
-          "image": "/products/prod-016-128gb.png",
-          "swatch": null,
-          "price": 14.98,
-          "compareAtPrice": null
-        },
-        {
-          "id": "256gb",
-          "sku": "PROD-016-256GB",
-          "label": "256GB",
-          "image": "/products/prod-016-256gb.png",
+          "id": "standard",
+          "sku": "PROD-016-STANDARD",
+          "label": "Standard",
+          "image": "/images/Wyze_MicroSD.png",
           "swatch": null,
           "price": 20.98,
           "compareAtPrice": null
-        },
-        {
-          "id": "512gb",
-          "sku": "PROD-016-512GB",
-          "label": "512GB",
-          "image": "/products/prod-016-512gb.png",
-          "swatch": null,
-          "price": 39.98,
-          "compareAtPrice": 49.98
         }
       ],
       "rules": {
@@ -742,26 +688,17 @@
       "image": "/products/prod-018.png",
       "badge": null,
       "learnMoreUrl": "#",
-      "optionName": "Cable Length",
-      "defaultVariantId": "6ft",
-      "showVariantSelector": true,
+      "optionName": null,
+      "defaultVariantId": "standard",
+      "showVariantSelector": false,
       "variants": [
         {
-          "id": "6ft",
-          "sku": "PROD-018-6FT",
-          "label": "6 ft",
-          "image": "/products/prod-018-6ft.png",
+          "id": "standard",
+          "sku": "PROD-018-STANDARD",
+          "label": "Standard",
+          "image": "/products/prod-018.png",
           "swatch": null,
           "price": 15.98,
-          "compareAtPrice": null
-        },
-        {
-          "id": "12ft",
-          "sku": "PROD-018-12FT",
-          "label": "12 ft",
-          "image": "/products/prod-018-12ft.png",
-          "swatch": null,
-          "price": 21.98,
           "compareAtPrice": null
         }
       ],
@@ -784,27 +721,18 @@
       "image": "/products/prod-019.png",
       "badge": null,
       "learnMoreUrl": "#",
-      "optionName": "Coverage",
-      "defaultVariantId": "one-year",
-      "showVariantSelector": true,
+      "optionName": null,
+      "defaultVariantId": "standard",
+      "showVariantSelector": false,
       "variants": [
         {
-          "id": "one-year",
-          "sku": "PROD-019-ONE-YEAR",
-          "label": "1 Year",
-          "image": "/products/prod-019-one-year.png",
+          "id": "standard",
+          "sku": "PROD-019-STANDARD",
+          "label": "Standard",
+          "image": "/products/prod-019.png",
           "swatch": null,
           "price": 9.99,
           "compareAtPrice": null
-        },
-        {
-          "id": "two-year",
-          "sku": "PROD-019-TWO-YEAR",
-          "label": "2 Years",
-          "image": "/products/prod-019-two-year.png",
-          "swatch": null,
-          "price": 16.99,
-          "compareAtPrice": 19.99
         }
       ],
       "rules": {
@@ -901,7 +829,45 @@
   },
   "initialState": {
     "activeStepId": "cameras",
-    "activeVariants": {},
-    "lines": []
+    "activeVariants": {
+      "prod-001": "white",
+      "prod-002": "white",
+      "prod-007": "monthly",
+      "prod-011": "standard",
+      "prod-015": "standard",
+      "prod-016": "standard"
+    },
+    "lines": [
+      {
+        "productId": "prod-001",
+        "variantId": "white",
+        "quantity": 1
+      },
+      {
+        "productId": "prod-002",
+        "variantId": "white",
+        "quantity": 1
+      },
+      {
+        "productId": "prod-007",
+        "variantId": "monthly",
+        "quantity": 1
+      },
+      {
+        "productId": "prod-011",
+        "variantId": "standard",
+        "quantity": 1
+      },
+      {
+        "productId": "prod-015",
+        "variantId": "standard",
+        "quantity": 1
+      },
+      {
+        "productId": "prod-016",
+        "variantId": "standard",
+        "quantity": 1
+      }
+    ]
   }
 }

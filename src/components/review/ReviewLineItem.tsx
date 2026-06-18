@@ -41,14 +41,16 @@ export function ReviewLineItem({
       </div>
 
       <div className="shrink-0 flex items-center gap-4">
-        <QuantityStepper
-          value={line.quantity}
-          inReview={true}
-          min={0}
-          max={99}
-          disabled={!canChangeQuantity}
-          onChange={onQuantityChange}
-        />
+        {line.quantityEnabled && (
+          <QuantityStepper
+            value={line.quantity}
+            inReview={true}
+            min={0}
+            max={99}
+            disabled={!canChangeQuantity}
+            onChange={onQuantityChange}
+          />
+        )}
 
         <div className="flex flex-col items-end text-right shrink-0">
           {line.lineCompareTotal > line.lineTotal && (
@@ -68,12 +70,7 @@ export function ReviewLineItem({
             currency={currency}
             locale={locale}
             suffix={priceSuffix}
-            className={cn(
-              "text-[13px] font-semibold leading-none",
-              line.lineCompareTotal > line.lineTotal || line.lineTotal === 0
-                ? "text-primary"
-                : "text-heading"
-            )}
+            className="text-[13px] font-semibold leading-none text-primary"
           />
         </div>
       </div>

@@ -95,6 +95,7 @@ export function getResolvedBundleLines(
         lineTotal,
         lineCompareTotal,
         billingCycle: product.billingCycle,
+        quantityEnabled: product.rules.quantityEnabled,
         includeInTotal: product.rules.includeInTotal,
         includeInSavings: product.rules.includeInSavings,
       };

@@ -140,6 +140,7 @@ export interface ResolvedBundleLine {
   lineTotal: number;
   lineCompareTotal: number;
   billingCycle?: BillingCycle;
+  quantityEnabled: boolean;
   includeInTotal: boolean;
   includeInSavings: boolean;
 }

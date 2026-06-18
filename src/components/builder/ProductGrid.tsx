@@ -20,22 +20,23 @@ export function ProductGrid({
   onQuantityChange,
 }: ProductGridProps) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="flex flex-wrap gap-4 justify-center">
       {products.map((product) => {
         const activeVariantId = getActiveVariantId(state, product);
         const quantity = getLineQuantity(state, product.id, activeVariantId);
 
         return (
-          <ProductCard
-            key={product.id}
-            product={product}
-            currency={currency}
-            locale={locale}
-            activeVariantId={activeVariantId}
-            quantity={quantity}
-            onVariantChange={(variantId) => onVariantChange(product.id, variantId)}
-            onQuantityChange={(q) => onQuantityChange(product.id, activeVariantId, q)}
-          />
+          <div key={product.id} className="w-full sm:w-[calc(50%-0.5rem)]">
+            <ProductCard
+              product={product}
+              currency={currency}
+              locale={locale}
+              activeVariantId={activeVariantId}
+              quantity={quantity}
+              onVariantChange={(variantId) => onVariantChange(product.id, variantId)}
+              onQuantityChange={(q) => onQuantityChange(product.id, activeVariantId, q)}
+            />
+          </div>
         );
       })}
     </div>
