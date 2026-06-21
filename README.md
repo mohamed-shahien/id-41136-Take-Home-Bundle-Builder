@@ -1,296 +1,76 @@
-# Frontend Take-Home Bundle Builder
+# Wyze Bundle Builder - Frontend Take-Home Project
 
-> A responsive React prototype for building a customizable home security bundle with a live review panel, variant-aware quantities, pricing calculations, and client-side persistence.
+Hi there! 👋 Welcome to my implementation of the Bundle Builder take-home assignment. 
 
----
+This project is a responsive, data-driven React application that allows users to configure a custom home security bundle. I built this with scalability, maintainability, and user experience in mind. Below, you'll find a deep dive into my thought process, architectural decisions, and why I chose certain patterns over others.
 
-## Overview
+## 🎯 The Goal & Requirements
+The core objective was to build a multi-step "Bundle Builder" where shoppers can:
+1. Navigate through sequential steps (Cameras, Plans, Sensors, Protection).
+2. Configure products, select variants (e.g., White vs. Black), and adjust quantities.
+3. See a live-updating "Review Panel" that stays perfectly in sync with the builder.
+4. View dynamic pricing calculations, including "Compare At" savings and financing options.
+5. Save their progress locally so they don't lose their bundle if they refresh or return later.
+6. Have a flawless, responsive experience across all devices (down to 360px mobile screens).
 
-This project implements a **multi-step Bundle Builder** for a home security system.
+## 🏗️ Architecture & Tech Stack
 
-The shopper can configure their bundle by moving through four accordion steps:
+When approaching this, I wanted a stack that was fast, lightweight, and modern. 
 
-1. **Choose your cameras**
-2. **Choose your plan**
-3. **Choose your sensors**
-4. **Add extra protection**
+- **React 19 + Vite**: I chose Vite over Next.js because this is a highly interactive, client-side heavy Single Page Application (SPA). We don't need Server-Side Rendering (SSR) or file-based routing for a standalone builder widget. Vite provides an incredibly fast feedback loop and minimal overhead.
+- **Tailwind CSS v4**: Used for styling. Tailwind allows for rapid UI development while keeping the CSS bundle tiny. I heavily relied on CSS variables and Tailwind's `@theme inline` feature to build a semantic design token system (colors, spacing, layout widths) that makes the theme easily customizable.
+- **TypeScript**: Absolutely essential. With complex data structures like `BundleData`, `ResolvedLines`, and dynamic pricing, strict typing ensures we don't run into runtime errors when calculating totals or accessing deeply nested product variants.
 
-The UI has two main areas:
+## 🔄 Data Flow & State Management
 
-* **Builder Panel**: product selection, variants, and quantities.
-* **Review Panel**: live summary, synced quantities, totals, savings, and save-for-later.
+I intentionally **avoided** heavy state management libraries like Redux or Zustand. For a feature of this scope, it's often overkill and adds unnecessary bundle size. Instead, I used a robust native approach:
 
----
+### 1. The Reducer Pattern (`useReducer`)
+The core state (active step, active variants, selected quantities) is managed via a single `useReducer`. This gives us the predictability of Redux (dispatching explicit actions like `SET_LINE_QUANTITY` or `CHANGE_STEP`) without the boilerplate. 
 
-## How to Run
+### 2. The Selector Pattern
+I strictly separated "Raw State" from "Derived State". 
+- **Raw State**: Only stores exactly what the user selected (e.g., `quantities: { "prod-001:white": 2 }`).
+- **Derived State (Selectors)**: Totals, savings, and the formatted grouped lines for the Review Panel are computed on the fly using selector functions. This prevents "out of sync" bugs where the cart total doesn't match the selected items.
 
-```bash
-pnpm install
-pnpm run dev
-```
+### 3. Single Source of Truth
+Both the **Builder Panel** (left side) and **Review Panel** (right side) read from the exact same state and use the exact same update functions. If you increase a quantity in the builder, the review panel instantly reflects it.
 
-Build:
+## 🧠 Key Design Decisions & Trade-offs
 
-```bash
-pnpm run build
-pnpm run preview
-```
+During development, I had to make several architectural choices. Here is why I went the direction I did:
 
-Lint:
+### 1. Variant-Aware Cart Lines
+**The Problem**: A user might want 2 White cameras and 1 Black camera. If I just stored `{ "prod-001": 3 }`, we'd lose the variant context.
+**The Solution**: I designed the cart line identity as a composite key: `productId:variantId`. This ensures variants are treated as unique line items, matching how modern e-commerce backends handle SKUs.
 
-```bash
-pnpm run lint
-```
+### 2. Data-Driven UI (JSON Schema)
+Instead of hardcoding the steps, products, and pricing rules into React components, I moved everything into a centralized `bundle-data.json`.
+**Why?** In the real world, marketing and product teams update bundles constantly. By making the UI entirely data-driven, non-engineers can add a new step, swap a product, or change a discount simply by updating a JSON response from an API—zero frontend code changes required.
 
----
+### 3. The Repository Pattern for Persistence
+The assignment requires saving the bundle state. I implemented a `BundleStorageRepository` interface to handle this.
+**Why?** Currently, it uses `LocalStorage` because it's synchronous and easy for this prototype. However, by abstracting it behind an interface, we can seamlessly swap it to `IndexedDB` or a REST API backend in the future without touching a single React component. 
 
-## Project Architecture
+### 4. Flawless Responsive Grid (No Blowouts!)
+Responsive design isn't just about media queries; it's about handling edge cases. I encountered a classic "CSS Grid Blowout" where long text or flex items would force the mobile layout to overflow horizontally. 
+**The Fix**: I explicitly engineered the layout using `minmax(0, 1fr)` and `min-w-0` on flex children. This guarantees the layout gracefully shrinks and truncates text rather than breaking the container, ensuring perfect rendering even on ultra-narrow 360px screens.
 
-```txt
-src/
-  assets/
-  components/
-    builder/
-    review/
-    ui/
-  data/
-    bundle-data.json
-  features/
-    bundle/
-      bundle.types.ts
-      bundle.reducer.ts
-      bundle.actions.ts
-      bundle.selectors.ts
-      bundle.initial-state.ts
-      useBundleBuilder.ts
-  repositories/
-    bundle-storage.repository.ts
-    local-storage-bundle.repository.ts
-    indexeddb-bundle.repository.ts
-  services/
-    bundle-persistence.service.ts
-  utils/
-    format-money.ts
-    pricing.ts
-  styles/
-    globals.css
-    tokens.css
-  App.tsx
-  main.tsx
-```
+## 🚀 How to Run
+
+1. **Install dependencies:**
+   ```bash
+   pnpm install
+   ```
+2. **Start the development server:**
+   ```bash
+   pnpm run dev
+   ```
+3. **Build for production:**
+   ```bash
+   pnpm run build
+   pnpm run preview
+   ```
 
 ---
-
-## Core Patterns
-
-### Data-Driven UI
-
-All steps, products, prices, variants, badges, and seeded quantities are rendered from JSON.
-
-### Reducer Pattern
-
-`useReducer` manages:
-
-* active step
-* active variant
-* increment/decrement quantity
-* restore saved state
-* reset state
-
-### Selector Pattern
-
-Selectors calculate:
-
-* selected items
-* grouped review items
-* selected count per step
-* subtotal
-* compare-at total
-* savings
-* financing value
-
-### Repository Pattern
-
-Persistence is abstracted behind a storage contract so the project can support both LocalStorage and IndexedDB.
-
-```txt
-UI
-  ↓
-Persistence Service
-  ↓
-Bundle Storage Repository
-  ↓
-LocalStorage / IndexedDB
-```
-
-### Single Source of Truth
-
-The builder and review panel read from the same bundle state.
-Any quantity update from either side updates the same state object.
-
----
-
-## State Model
-
-```ts
-type BundleState = {
-  activeStepId: string;
-  activeVariants: Record<ProductId, VariantId>;
-  quantities: Record<CartLineId, number>;
-  selectedPlanId: string | null;
-  savedAt: string | null;
-};
-```
-
-Cart line identity:
-
-```txt
-productId + variantId
-```
-
-Example:
-
-```txt
-wyze-cam-v4:white
-wyze-cam-v4:black
-doorbell:default
-```
-
-This is required because every variant has its own quantity.
-
----
-
-## Persistence Strategy
-
-Initial implementation uses LocalStorage.
-
-IndexedDB is prepared as a future adapter for larger or more advanced saved configurations.
-
-```ts
-export interface BundleStorageRepository {
-  getSavedBundle(): Promise<BundleState | null>;
-  saveBundle(state: BundleState): Promise<void>;
-  clearSavedBundle(): Promise<void>;
-}
-```
-
----
-
-## Design System
-
-The UI uses semantic design tokens for:
-
-* colors
-* typography
-* spacing
-* borders
-* radius
-* shadows
-* component states
-* breakpoints
-
-Reusable UI components:
-
-```txt
-Button
-Badge
-Price
-IconButton
-QuantityStepper
-ProductCard
-ReviewLineItem
-```
-
----
-
-## User Flow
-
-```txt
-User opens app
-  ↓
-Saved state loads or default seeded state loads
-  ↓
-Step 1 opens by default
-  ↓
-User selects products and variants
-  ↓
-Review panel updates live
-  ↓
-User moves between steps
-  ↓
-Totals and savings update
-  ↓
-User clicks Save my system for later
-  ↓
-Configuration is saved
-  ↓
-Reload restores the saved bundle
-```
-
----
-
-## Implementation Tasks
-
-* [ ] Setup React + Vite + TypeScript
-* [ ] Configure Tailwind
-* [ ] Configure `@` alias
-* [ ] Create JSON data
-* [ ] Build reducer
-* [ ] Build selectors
-* [ ] Build accordion
-* [ ] Build product cards
-* [ ] Build variant selector
-* [ ] Build synced quantity stepper
-* [ ] Build review panel
-* [ ] Build totals and savings
-* [ ] Add LocalStorage persistence
-* [ ] Prepare IndexedDB repository
-* [ ] Make layout responsive
-* [ ] Test clean clone
-* [ ] Final README cleanup
-
----
-
-## Quality Checklist
-
-* [ ] Repo is public
-* [ ] App runs from clean clone
-* [ ] Desktop matches Figma closely
-* [ ] Mobile is usable
-* [ ] Step 1 opens by default
-* [ ] Accordion works
-* [ ] Variant quantities work independently
-* [ ] Review panel syncs with builder
-* [ ] Totals recalculate correctly
-* [ ] Save for later works
-* [ ] Reload restores saved state
-* [ ] No console errors
-* [ ] No TypeScript errors
-* [ ] No duplicated product markup
-* [ ] No unnecessary backend complexity
-
----
-
-## Decisions & Tradeoffs
-
-### Why React + Vite?
-
-The task is a frontend React prototype. Vite is fast and simple.
-Next.js would add unnecessary complexity because the task does not need SSR, routing, SEO, auth, or API routes.
-
-### Why useReducer?
-
-The bundle has multiple connected actions and synced UI areas.
-`useReducer` keeps state transitions predictable without adding Redux.
-
-### Why Repository Pattern?
-
-The app starts with LocalStorage but can later switch to IndexedDB without changing UI components.
-
-### Why JSON?
-
-The assignment requires data-driven rendering and reusable product cards.
-
-### Why productId + variantId?
-
-Because every variant has its own quantity. Switching color must not reset or overwrite another variant quantity.
+*Thank you for reviewing my submission! I really enjoyed tackling the edge cases of this builder and would love to discuss the architecture and code further.*
