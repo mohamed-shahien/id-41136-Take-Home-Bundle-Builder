@@ -6,7 +6,6 @@ import { ReviewTotals } from "./ReviewTotals";
 import { toast } from "sonner";
 import { PackageSearch } from "lucide-react";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
-import { useState, useEffect, useRef } from "react";
 
 interface ReviewPanelProps {
   data: BundleData;
@@ -28,54 +27,7 @@ export function ReviewPanel({
   const [parent] = useAutoAnimate({ duration: 250, easing: "ease-out" });
   const [listRef] = useAutoAnimate({ duration: 250, easing: "ease-out" });
 
-  const saveBtnRef = useRef<HTMLButtonElement>(null);
-  const [isSaved, setIsSaved] = useState(false);
 
-  useEffect(() => {
-    setIsSaved(false);
-  }, [resolvedLines]);
-
-  useEffect(() => {
-    const highlightSaveButton = () => {
-      if (saveBtnRef.current) {
-        saveBtnRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
-        saveBtnRef.current.focus();
-        saveBtnRef.current.classList.add("ring-2", "ring-primary", "ring-offset-2", "bg-primary/5");
-        
-        setTimeout(() => {
-          saveBtnRef.current?.classList.remove("ring-2", "ring-primary", "ring-offset-2", "bg-primary/5");
-        }, 2000);
-      }
-    };
-
-    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      if (!isSaved && hasItems) {
-        e.preventDefault();
-        e.returnValue = "";
-
-        setTimeout(() => {
-          highlightSaveButton();
-        }, 300);
-      }
-    };
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Intercept F5 or Ctrl+R / Cmd+R
-      if ((e.key === "F5") || (e.key === "r" && (e.ctrlKey || e.metaKey))) {
-        if (!isSaved && hasItems) {
-          e.preventDefault();
-          highlightSaveButton();
-        }
-      }
-    };
-
-    window.addEventListener("beforeunload", handleBeforeUnload);
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.removeEventListener("beforeunload", handleBeforeUnload);
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isSaved, hasItems]);
 
   return (
     <aside className="sticky top-6 h-fit p-4 rounded-xl bg-panel border-0 shadow-none">
@@ -152,13 +104,11 @@ export function ReviewPanel({
         </Button>
 
         <Button
-          ref={saveBtnRef}
           type="button"
           variant="ghost"
           disabled={!hasItems}
           onClick={() => {
             onSave();
-            setIsSaved(true);
             toast.success("Bundle saved for later!");
           }}
           className="w-full text-center text-xs font-bold text-muted underline hover:text-slate-900 transition disabled:pointer-events-none disabled:opacity-50"

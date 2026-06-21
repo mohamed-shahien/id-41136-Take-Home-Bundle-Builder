@@ -38,7 +38,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        "flex gap-4 rounded-md border bg-white p-2.5 transition-all duration-200",
+        "flex gap-3 sm:gap-4 rounded-md border bg-white p-2.5 transition-all duration-200",
         isSelected
           ? "border-primary ring-1 ring-primary"
           : "border-line-soft",
@@ -46,7 +46,7 @@ export function ProductCard({
       )}
     >
       {/* Image */}
-      <div className="relative w-[110px] shrink-0 flex items-center justify-center">
+      <div className="relative w-[80px] sm:w-[110px] shrink-0 flex items-center justify-center">
         {product.badge && (
           <Badge className="absolute -left-1 -top-1 z-10 bg-primary hover:bg-primary text-white font-normal px-1.5 py-0.5 text-xs rounded-md">
             {product.badge}
@@ -66,7 +66,7 @@ export function ProductCard({
 
       {/* Content */}
       <div className="flex flex-1 flex-col min-w-0 gap-2">
-        <h3 className="text-sm font-bold text-heading leading-tight">
+        <h3 className="text-sm font-bold text-heading leading-tight line-clamp-1">
           {product.title}
         </h3>
 
@@ -92,7 +92,7 @@ export function ProductCard({
         )}
 
         {/* Bottom row: quantity + price */}
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
           <QuantityStepper
             value={quantity}
             min={product.rules.minQuantity}

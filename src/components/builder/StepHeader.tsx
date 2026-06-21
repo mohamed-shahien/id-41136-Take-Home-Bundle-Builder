@@ -39,27 +39,27 @@ export function StepHeader({ step, isOpen, selectedCount, onToggle }: StepHeader
         onClick={onToggle}
         className={`flex w-full items-center justify-between py-4 border-t ${!isOpen ? "border-b" : ""}  border-line-soft text-left outline-none transition-all hover:opacity-80 px-3.5`}
       >
-        <span className="flex items-center gap-3">
+        <span className="flex flex-1 min-w-0 items-center gap-3">
           {iconSrc ? (
-            <img src={iconSrc} alt="" className="w-6 h-6 object-contain" />
+            <img src={iconSrc} alt="" className="w-6 h-6 shrink-0 object-contain" />
           ) : (
-            <GridIcon className="size-5 text-muted" strokeWidth={1.5} />
+            <GridIcon className="size-5 shrink-0 text-muted" strokeWidth={1.5} />
           )}
-          <span className="text-[22px] font-normal text-text">
+          <span className="text-lg sm:text-[22px] font-normal text-text truncate">
             {step.title}
           </span>
         </span>
 
-        <span className="flex items-center gap-2">
+        <span className="flex items-center gap-2 shrink-0 ml-2">
           <div className="relative flex items-center h-5">
             {hasSelected && (
-              <span key={selectedCount} className="animate-fade-scale text-sm text-primary inline-block tabular-nums">
+              <span key={selectedCount} className="animate-fade-scale text-xs sm:text-sm text-primary inline-block tabular-nums whitespace-nowrap">
                 {selectedCount} selected
               </span>
             )}
           </div>
           <CustomChevron
-            className={`text-primary transition-transform duration-300 ${!isOpen ? "rotate-180" : ""}`}
+            className={`text-primary shrink-0 transition-transform duration-300 ${!isOpen ? "rotate-180" : ""}`}
           />
         </span>
       </button>

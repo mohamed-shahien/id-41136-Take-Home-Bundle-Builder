@@ -6,7 +6,7 @@ export function BundleExperience() {
         const bundle = useBundleBuilder();
 
         return (
-                <div className="grid gap-7 lg:grid-cols-[var(--desktop-main-width)_var(--desktop-review-width)]">
+                <div className="grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[var(--desktop-main-width)_var(--desktop-review-width)] [&>*]:min-w-0">
                         <BundleBuilder
                                 data={bundle.data}
                                 state={bundle.state}
